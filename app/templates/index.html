@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <div class="hero-grid">
+        {% for hero in heroes %}
+        <a href="/hero/{{ hero.id }}" style="text-decoration:none;color:white;">
+            <div class="hero-card">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/{{ hero.name.replace('npc_dota_hero_', '') }}.png">
+                <h3>{{ hero.localized_name }}</h3>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

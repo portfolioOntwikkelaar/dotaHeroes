@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <div class="hero-detail">
+
+        <img class="hero-image"
+        src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/{{ hero.image_name }}.png">
+
+
+        <div class="stats-box">
+            <h2>{{ hero.localized_name }}</h2>
+
+            <p><strong>Primary:</strong> {{ hero.primary_attr }}</p>
+            <p><strong>Attack:</strong> {{ hero.attack_type }}</p>
+            <p><strong>Move Speed:</strong> {{ hero.move_speed }}</p>
+
+            <p><strong>Winrate:</strong> {{ hero.winrate }}%</p>
+            <div class="winrate-bar">
+                <div class="winrate-fill"
+     data-winrate="{{ hero.winrate }}">
+</div>
+            </div>
+
+            <p><strong>Roles:</strong> {{ hero.roles | join(', ') }}</p>
+        </div>
+
+    </div>
+
+    <h3>Abilities</h3>
+<div class="ability-grid">
+    {% for ability in hero.abilities %}
+    <div class="ability-item">
+        <img 
+            src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/{{ ability }}.png"
+            alt="{{ ability }}"
+            onerror="this.onerror=null;this.src='/static/images/ability_placeholder.png';"
+        >
+        <div class="ability-name">
+            {{ ability.replace('_', ' ') | title }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".winrate-fill").forEach(el => {
+    const winrate = el.dataset.winrate || 0;
+    el.style.width = winrate + "%";
+});
+</script>
+{% endblock %}

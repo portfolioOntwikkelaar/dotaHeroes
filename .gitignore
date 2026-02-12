@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+*.env.*
+venv/
+ENV/
+env/
+*.sqlite3
+
+# VSCode / IDE
+.vscode/
+*.log
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache / temporary
+*.tmp
+*.bak
+*.swp
+
+# Pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Uvicorn reload files
+*.pyc
